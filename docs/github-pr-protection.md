@@ -19,6 +19,7 @@ GitHub の `Settings` -> `Actions` -> `General` で次を設定する。
 - この CI は secrets を使わない。
 - workflow は `pull_request` のみで動かし、`pull_request_target` は使わない。
 - `gradle/actions/wrapper-validation` を先に実行し、PR から差し替えられた wrapper をそのまま叩かない。
+- `build` と `gametest` は `gradle/ci-gson-mirror.init.gradle` を指定する。Maven Central の HTTP 429 を回避するため、設定プラグインとプロジェクトの依存解決で `com.google.code.gson:gson` と `com.google.code.gson:gson-parent` を Google Cloud Storage の Maven Central ミラーから取得する。通常のローカル Gradle コマンドにはこの設定は適用されない。
 
 ## 2. bootstrap 手順
 
