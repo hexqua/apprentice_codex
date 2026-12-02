@@ -242,6 +242,7 @@ Get-ChildItem build\libs\*.jar
 - required check は `PR CI / build` と `PR CI / gametest` とする。
 - workflow は `pull_request` でのみ動かし、`pull_request_target` は使わない。
 - CI では repository secrets を使わず、`GITHUB_TOKEN` は read-only に固定する。
+- PR CI の `build` と `gametest` は、Maven Central の HTTP 429 対策として `gradle/ci-gson-mirror.init.gradle` を指定する。ミラーの対象は `gson` と `gson-parent` に限る。
 - 通常変更は `merge commit` を使い、バージョン更新 PR だけ `rebase merge` を許可する。
 - `squash merge` は使わない。
 - bootstrap 詰まりを避けるため、workflow を target branch に載せる前に required check を有効化しない。手順は `docs/github-pr-protection.md` に従う。
