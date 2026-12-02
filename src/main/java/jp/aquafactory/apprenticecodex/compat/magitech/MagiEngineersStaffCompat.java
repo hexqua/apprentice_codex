@@ -182,6 +182,12 @@ public final class MagiEngineersStaffCompat {
         return player.getOffhandItem();
     }
 
+    public static ItemStack displayMagiEngineersStaff(LivingEntity caster) {
+        if (!(caster instanceof Player player)) return ItemStack.EMPTY;
+        var wand = displayWand(player);
+        return isStaff(wand) ? wand : ItemStack.EMPTY;
+    }
+
     private static void sync(LivingEntity caster, ISpell spell, ItemStack stack, InteractionHand hand, Phase phase) {
         int chargeTicks = phase == Phase.START
                 ? Math.max(0, (int) MagicPerformanceHelper.getEffectiveChargeTime(caster, stack, spell)) : 0;
