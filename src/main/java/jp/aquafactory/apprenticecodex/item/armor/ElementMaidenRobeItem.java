@@ -156,16 +156,6 @@ public class ElementMaidenRobeItem extends ArmorItem
     }
 
     @Override
-    public boolean isBookEnchantable(@NotNull ItemStack stack, @NotNull ItemStack book) {
-        if (!super.isBookEnchantable(stack, book)) {
-            return false;
-        }
-
-        return VanillaEnchantmentCompatibility.bookContainsOnlyVanillaOrSupported(book,
-                supportedEnchantment -> supportsEnchantment(stack, supportedEnchantment));
-    }
-
-    @Override
     public @NotNull ItemAttributeModifiers getDefaultAttributeModifiers(@NotNull ItemStack stack) {
         var builder = ItemAttributeModifiers.builder();
         for (var entry : super.getDefaultAttributeModifiers(stack).modifiers()) {

@@ -166,16 +166,6 @@ public class StealthRuneArmorItem extends ArmorItem implements GeoItem, IPresetS
     }
 
     @Override
-    public boolean isBookEnchantable(ItemStack stack, ItemStack book) {
-        if (!super.isBookEnchantable(stack, book)) {
-            return false;
-        }
-
-        return VanillaEnchantmentCompatibility.bookContainsOnlyVanillaOrSupported(book,
-                supportedEnchantment -> supportsEnchantment(stack, supportedEnchantment));
-    }
-
-    @Override
     public int getEnchantmentValue(ItemStack stack) {
         return StealthRuneArmorStats.enchantmentValue();
     }

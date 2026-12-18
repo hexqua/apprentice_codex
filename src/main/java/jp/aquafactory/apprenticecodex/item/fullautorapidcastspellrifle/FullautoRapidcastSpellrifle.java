@@ -80,7 +80,6 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
@@ -209,17 +208,6 @@ public final class FullautoRapidcastSpellrifle extends Item
     @Override
     public boolean isPrimaryItemFor(@NotNull ItemStack stack, @NotNull Holder<Enchantment> enchantment) {
         return supportsEnchantment(stack, enchantment);
-    }
-
-    @Override
-    public boolean isBookEnchantable(@NotNull ItemStack stack, @NotNull ItemStack book) {
-        if (!super.isBookEnchantable(stack, book)) {
-            return false;
-        }
-
-        var enchantments = EnchantmentHelper.getEnchantmentsForCrafting(book);
-        return enchantments.isEmpty() || enchantments.keySet().stream()
-                .allMatch(enchantment -> supportsEnchantment(stack, enchantment));
     }
 
     @Override

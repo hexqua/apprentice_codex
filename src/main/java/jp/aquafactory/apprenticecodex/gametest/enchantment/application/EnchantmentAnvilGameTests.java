@@ -12,6 +12,7 @@ import net.minecraft.world.inventory.AnvilMenu;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.level.GameType;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -19,11 +20,82 @@ import java.util.List;
 
 import static jp.aquafactory.apprenticecodex.gametest.enchantment.support.EnchantmentTestSupport.createEnchantedBook;
 import static jp.aquafactory.apprenticecodex.gametest.support.ConnectedPlayerTestSupport.createPlayer;
+import static net.minecraft.world.item.enchantment.Enchantments.MENDING;
+import static net.minecraft.world.item.enchantment.Enchantments.POWER;
+import static net.minecraft.world.item.enchantment.Enchantments.PROTECTION;
+import static net.minecraft.world.item.enchantment.Enchantments.SHARPNESS;
+import static net.minecraft.world.item.enchantment.Enchantments.UNBREAKING;
 
 @GameTestHolder(ApprenticeCodex.MODID)
 @PrefixGameTestTemplate(false)
 public final class EnchantmentAnvilGameTests {
     private EnchantmentAnvilGameTests() {}
+
+    @GameTest(template = "gametest/basic_floor")
+    public static void manaForceBladeAppliesOnlySupportedBookEnchantments(GameTestHelper helper) {
+        var lookup = helper.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+        var sharpness = lookup.getOrThrow(SHARPNESS);
+        var power = lookup.getOrThrow(POWER);
+        var protection = lookup.getOrThrow(PROTECTION);
+        var unbreaking = lookup.getOrThrow(UNBREAKING);
+        var mending = lookup.getOrThrow(MENDING);
+        var blade = new ItemStack(ItemRegistry.MANA_FORCE_BLADE.get());
+
+        try (var fixture = createPlayer(helper)) {
+            var player = fixture.player();
+            var sharpnessAndPower = createEnchantedBook(sharpness, 4);
+            sharpnessAndPower.enchant(power, 4);
+            var output = result(player, blade.copy(), sharpnessAndPower.copy());
+            helper.assertTrue(output.getEnchantmentLevel(sharpness) == 4 && output.getEnchantmentLevel(power) == 0,
+                    "Mana Force Blade must apply Sharpness IV and skip Power IV in survival");
+
+            var unbreakingAndProtection = createEnchantedBook(unbreaking, 3);
+            unbreakingAndProtection.enchant(protection, 3);
+            output = result(player, blade.copy(), unbreakingAndProtection);
+            helper.assertTrue(output.getEnchantmentLevel(unbreaking) == 3 && output.getEnchantmentLevel(protection) == 0,
+                    "Mana Force Blade must apply Unbreaking III and skip Protection III");
+
+            var sharpnessAndMending = createEnchantedBook(sharpness, 3);
+            sharpnessAndMending.enchant(mending, 1);
+            output = result(player, blade.copy(), sharpnessAndMending);
+            helper.assertTrue(output.getEnchantmentLevel(sharpness) == 3 && output.getEnchantmentLevel(mending) == 1,
+                    "Mana Force Blade must apply both compatible enchantments");
+
+            var powerAndProtection = createEnchantedBook(power, 4);
+            powerAndProtection.enchant(protection, 3);
+            helper.assertTrue(result(player, blade.copy(), powerAndProtection).isEmpty(),
+                    "A book with only unsupported enchantments must give no result in survival");
+
+            player.setGameMode(GameType.CREATIVE);
+            output = result(player, blade.copy(), sharpnessAndPower);
+            helper.assertTrue(output.getEnchantmentLevel(sharpness) == 4 && output.getEnchantmentLevel(power) == 4,
+                    "Mana Force Blade must follow the creative bypass for individual enchantments");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "gametest/basic_floor")
+    public static void mixedBooksRespectEquipmentEnchantmentRules(GameTestHelper helper) {
+        var lookup = helper.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+        var protection = lookup.getOrThrow(PROTECTION);
+        var largeMug = lookup.getOrThrow(Enchantments.LARGE_MUG);
+        var sharpness = lookup.getOrThrow(SHARPNESS);
+        var mending = lookup.getOrThrow(MENDING);
+        try (var fixture = createPlayer(helper)) {
+            var armorBook = createEnchantedBook(protection, 3);
+            armorBook.enchant(largeMug, 1);
+            var armor = result(fixture.player(), new ItemStack(ItemRegistry.CHROMATIC_MAGIA_DRESS_COAT.get()), armorBook);
+            helper.assertTrue(armor.getEnchantmentLevel(protection) == 3 && armor.getEnchantmentLevel(largeMug) == 0,
+                    "Chromatic Magia Dress must apply Protection III and skip the flask enchantment");
+
+            var gauntletBook = createEnchantedBook(sharpness, 4);
+            gauntletBook.enchant(mending, 1);
+            var gauntlets = result(fixture.player(), new ItemStack(ItemRegistry.PSYCHIC_DRIVE_GAUNTLETS.get()), gauntletBook);
+            helper.assertTrue(gauntlets.getEnchantmentLevel(sharpness) == 4 && gauntlets.getEnchantmentLevel(mending) == 0,
+                    "Psychic Drive Gauntlets must apply Sharpness IV and skip Mending in survival");
+        }
+        helper.succeed();
+    }
 
     @GameTest(template = "gametest/basic_floor")
     public static void exclusivePairsRejectAnvilMerge(GameTestHelper helper) {

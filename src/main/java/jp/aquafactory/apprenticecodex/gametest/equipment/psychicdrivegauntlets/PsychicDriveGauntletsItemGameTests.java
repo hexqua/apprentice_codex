@@ -150,11 +150,8 @@ public final class PsychicDriveGauntletsItemGameTests {
         for (var key : List.of(Enchantments.SWEEPING_EDGE, Enchantments.UNBREAKING, Enchantments.MENDING,
                 Enchantments.VANISHING_CURSE, Enchantments.EFFICIENCY, Enchantments.POWER)) {
             var enchantment = registry.getHolderOrThrow(key);
-            var book = new ItemStack(Items.ENCHANTED_BOOK);
-            book.enchant(enchantment, 1);
-            helper.assertTrue(!stack.supportsEnchantment(enchantment) && !stack.isPrimaryItemFor(enchantment)
-                            && !stack.isBookEnchantable(book),
-                    "Excluded enchantment must be rejected by all application paths: " + key.location());
+            helper.assertTrue(!stack.supportsEnchantment(enchantment) && !stack.isPrimaryItemFor(enchantment),
+                    "Excluded enchantment must be rejected by the equipment rules: " + key.location());
         }
         var sharpness = registry.getHolderOrThrow(Enchantments.SHARPNESS);
         var first = stack.copy();

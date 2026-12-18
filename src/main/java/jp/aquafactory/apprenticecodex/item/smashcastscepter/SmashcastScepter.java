@@ -340,13 +340,6 @@ public final class SmashcastScepter extends AbstractImbuedMagicWeaponItem
     }
 
     @Override
-    public boolean isBookEnchantable(@NotNull ItemStack stack, @NotNull ItemStack book) {
-        var enchantments = EnchantmentHelper.getEnchantmentsForCrafting(book);
-        return enchantments.isEmpty() || enchantments.keySet().stream()
-                .allMatch(enchantment -> supportsEnchantment(stack, enchantment));
-    }
-
-    @Override
     public boolean isAnvilMergeEnchantmentAllowed(ItemStack stack, Holder<Enchantment> enchantment) {
         return supportsEnchantment(stack, enchantment);
     }

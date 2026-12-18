@@ -31,7 +31,6 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.util.FakePlayer;
 
-import static jp.aquafactory.apprenticecodex.gametest.enchantment.support.EnchantmentTestSupport.createEnchantedBook;
 import static jp.aquafactory.apprenticecodex.gametest.support.CurioTestSupport.equipCurio;
 import static jp.aquafactory.apprenticecodex.gametest.support.CurioTestSupport.equipRingCurio;
 import static jp.aquafactory.apprenticecodex.gametest.support.PlayerTestSupport.createEquipmentTestPlayer;
@@ -52,8 +51,6 @@ public final class ZenithStaffScenarios {
                     .getOrThrow(Enchantments.SYNTHESIS);
             helper.assertFalse(zenithStack.getItem().supportsEnchantment(zenithStack, synthesis),
                     "Zenith Staff should not accept Synthesis at the enchanting table");
-            helper.assertFalse(zenithStack.getItem().isBookEnchantable(zenithStack, createEnchantedBook(synthesis)),
-                    "Zenith Staff should not accept Synthesis from enchanted books");
             helper.assertFalse(synthesis.value().canEnchant(zenithStack),
                     "Zenith Staff should not be included in the Synthesis supported_items tag");
 

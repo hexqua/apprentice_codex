@@ -149,16 +149,6 @@ public class ChromaticMagiaDressItem extends ArmorItem
     }
 
     @Override
-    public boolean isBookEnchantable(@NotNull ItemStack stack, @NotNull ItemStack book) {
-        if (!super.isBookEnchantable(stack, book)) {
-            return false;
-        }
-
-        return VanillaEnchantmentCompatibility.bookContainsOnlyVanillaOrSupported(book,
-                supportedEnchantment -> supportsEnchantment(stack, supportedEnchantment));
-    }
-
-    @Override
     public int getEnchantmentValue(@NotNull ItemStack stack) {
         return ChromaticMagiaDressStats.enchantmentValue();
     }

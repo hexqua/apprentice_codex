@@ -2,9 +2,7 @@ package jp.aquafactory.apprenticecodex.enchantment;
 
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 
 import java.util.function.Predicate;
 
@@ -26,13 +24,5 @@ public final class VanillaEnchantmentCompatibility {
             Predicate<Holder<Enchantment>> supportedEnchantment
     ) {
         return !isVanilla(enchantment) && supportedEnchantment.test(enchantment);
-    }
-
-    public static boolean bookContainsOnlyVanillaOrSupported(
-            ItemStack book,
-            Predicate<Holder<Enchantment>> supportedEnchantment
-    ) {
-        return EnchantmentHelper.getEnchantmentsForCrafting(book).keySet().stream()
-                .allMatch(enchantment -> isVanilla(enchantment) || supportedEnchantment.test(enchantment));
     }
 }

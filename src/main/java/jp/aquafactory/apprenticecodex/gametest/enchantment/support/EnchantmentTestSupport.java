@@ -125,7 +125,7 @@ public final class EnchantmentTestSupport {
 
         var actualBookEnchantments = collectAllowedEnchantments(
                 registryAccess,
-                enchantment -> item.isBookEnchantable(stack, createEnchantedBook(enchantment))
+                enchantment -> canApplyEnchantedBook(stack, enchantment)
         );
         helper.assertTrue(actualBookEnchantments.equals(expectedBookEnchantments),
                 itemName + " book enchantments changed: "
@@ -249,7 +249,7 @@ public final class EnchantmentTestSupport {
                 message + " supported rule changed for " + enchantmentId + ": expected " + expectedSupported);
         helper.assertTrue(enchantment.value().canEnchant(stack) == expectedDefinitionSupport,
                 message + " definition support changed for " + enchantmentId + ": expected " + expectedDefinitionSupport);
-        helper.assertTrue(item.isBookEnchantable(stack, createEnchantedBook(enchantment)) == expectedBook,
+        helper.assertTrue(canApplyEnchantedBook(stack, enchantment) == expectedBook,
                 message + " book rule changed for " + enchantmentId + ": expected " + expectedBook);
 
         if (expectedAnvil != null) {
@@ -346,7 +346,7 @@ public final class EnchantmentTestSupport {
         return expectedReferenceEnchantments(
                 registryAccess,
                 requiredExtraEnchantments,
-                enchantment -> referenceStack.getItem().isBookEnchantable(referenceStack, createEnchantedBook(enchantment))
+                enchantment -> canApplyEnchantedBook(referenceStack, enchantment)
         );
     }
 
@@ -529,6 +529,10 @@ public final class EnchantmentTestSupport {
         return collectAllowedEnchantments(registryAccess, enchantment -> true);
     }
 
+    private static boolean canApplyEnchantedBook(ItemStack stack, Holder<Enchantment> enchantment) {
+        return stack.supportsEnchantment(enchantment) && stack.isBookEnchantable(createEnchantedBook(enchantment));
+    }
+
     public static ItemStack createEnchantedBook(Holder<Enchantment> enchantment) {
         return createEnchantedBook(enchantment, 1);
     }
@@ -597,7 +601,7 @@ public final class EnchantmentTestSupport {
                 itemName + " should support the Malum enchantment");
         helper.assertTrue(enchantment.value().canEnchant(stack),
                 itemName + " should pass the enchantment definition item tag");
-        helper.assertTrue(item.isBookEnchantable(stack, createEnchantedBook(enchantment)),
+        helper.assertTrue(canApplyEnchantedBook(stack, enchantment),
                 itemName + " should accept the Malum enchantment from enchanted books");
         if (item instanceof NonDamageableAnvilMergeItem mergeItem) {
             helper.assertTrue(mergeItem.isAnvilMergeEnchantmentAllowed(stack, enchantment),

@@ -90,13 +90,6 @@ public class SoulcollectorRobeItem extends ArmorItem implements GeoItem, IPreset
     }
 
     @Override
-    public boolean isBookEnchantable(ItemStack stack, ItemStack book) {
-        return super.isBookEnchantable(stack, book)
-                && VanillaEnchantmentCompatibility.bookContainsOnlyVanillaOrSupported(book,
-                supportedEnchantment -> supportsEnchantment(stack, supportedEnchantment));
-    }
-
-    @Override
     public int getEnchantmentValue(ItemStack stack) {
         return SoulcollectorRobeStats.enchantmentValue();
     }

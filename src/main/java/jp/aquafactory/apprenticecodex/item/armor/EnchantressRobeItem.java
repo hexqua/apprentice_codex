@@ -122,16 +122,6 @@ public class EnchantressRobeItem extends ArmorItem implements GeoItem, IPresetSp
     }
 
     @Override
-    public boolean isBookEnchantable(ItemStack stack, ItemStack book) {
-        if (!super.isBookEnchantable(stack, book)) {
-            return false;
-        }
-
-        return VanillaEnchantmentCompatibility.bookContainsOnlyVanillaOrSupported(book,
-                supportedEnchantment -> supportsEnchantment(stack, supportedEnchantment));
-    }
-
-    @Override
     public int getEnchantmentValue(ItemStack stack) {
         return EnchantressRobeStats.enchantmentValue();
     }
