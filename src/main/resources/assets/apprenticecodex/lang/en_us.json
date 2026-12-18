@@ -3,6 +3,14 @@
 
   "key.categories.apprenticecodex": "Apprentice's Codex",
   "key.apprenticecodex.quickcast_cartridge": "Quickcast Cartridge",
+  "key.apprenticecodex.archivists_switch_previous": "Archivist's Grimoire: Previous Page",
+  "key.apprenticecodex.archivists_switch_next": "Archivist's Grimoire: Next Page",
+  "key.apprenticecodex.archivists_switch_page_1": "Archivist's Grimoire: Go to Page 1",
+  "key.apprenticecodex.archivists_switch_page_2": "Archivist's Grimoire: Go to Page 2",
+  "key.apprenticecodex.archivists_switch_page_3": "Archivist's Grimoire: Go to Page 3",
+  "key.apprenticecodex.archivists_switch_page_4": "Archivist's Grimoire: Go to Page 4",
+  "key.apprenticecodex.archivists_switch_page_5": "Archivist's Grimoire: Go to Page 5",
+  "key.apprenticecodex.archivists_switch_page_6": "Archivist's Grimoire: Go to Page 6",
 
   "curios.identifier.feet": "Feet",
   "curios.modifiers.feet": "When on feet:",
@@ -1341,6 +1349,8 @@
   "ui.apprenticecodex.wavering_star.not_found_mantle": "No mantle can be found to release its energy...",
   "ui.apprenticecodex.wavering_star.conflict": "Interference from other magic has disabled the mantle!",
   "ui.apprenticecodex.wavering_star.error_recovery_mode": "The mantle's energy has not fully recovered!",
+  "ui.apprenticecodex.archivists_grimoire.invalid_no_scroll": "There are no scrolls on that page!",
+  "ui.apprenticecodex.archivists_grimoire.invalid_swtich_locked": "That page is locked in your equipped Archivist's Grimoire!",
 
   "ui.apprenticecodex.common.cannot_use_offhand": "%s cannot be used in the offhand!",
   "ui.apprenticecodex.swingcast.cannot_swing_cast": "%s cannot be swing-cast!",

@@ -22,6 +22,11 @@ public final class ArchivistsGrimoireGameTests {
     }
 
     @GameTest(template = "gametest/basic_floor")
+    public static void archivistsGrimoireDirectPageSelectionUsesEquippedBook(GameTestHelper helper) {
+        ArchivistsGrimoireScenarios.archivistsGrimoireDirectPageSelectionUsesEquippedBook(helper);
+    }
+
+    @GameTest(template = "gametest/basic_floor")
     public static void archivistsGrimoireVisibleSpellsExposeOnlySelectedRow(GameTestHelper helper) {
         ArchivistsGrimoireScenarios.archivistsGrimoireVisibleSpellsExposeOnlySelectedRow(helper);
     }
