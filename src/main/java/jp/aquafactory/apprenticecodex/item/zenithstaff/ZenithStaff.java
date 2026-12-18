@@ -20,7 +20,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.loading.FMLEnvironment;
@@ -118,17 +117,6 @@ public class ZenithStaff extends StaffItem implements GeoItem, UniqueItem, Wisdo
     @Override
     public boolean isPrimaryItemFor(ItemStack stack, Holder<Enchantment> enchantment) {
         return super.isPrimaryItemFor(stack, enchantment) || supportsEnchantment(stack, enchantment);
-    }
-
-    @Override
-    public boolean isBookEnchantable(ItemStack stack, ItemStack book) {
-        if (!super.isBookEnchantable(stack, book)) {
-            return false;
-        }
-
-        var enchantments = EnchantmentHelper.getEnchantmentsForCrafting(book);
-        return enchantments.isEmpty() || enchantments.keySet().stream()
-                .allMatch(enchantment -> supportsEnchantment(stack, enchantment));
     }
 
     @Override

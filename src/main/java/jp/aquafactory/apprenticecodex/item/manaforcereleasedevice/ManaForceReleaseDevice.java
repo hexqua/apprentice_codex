@@ -40,7 +40,6 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.loading.FMLEnvironment;
@@ -230,16 +229,6 @@ public final class ManaForceReleaseDevice extends Item implements GeoItem, Wisdo
                 || MalumCompatibility.isMagicCapableWeaponEnchantment(stack, id)
                 || MalumCompatibility.isReplenishingEnchantment(id);
     }
-    @Override
-    public boolean isBookEnchantable(@NotNull ItemStack stack, @NotNull ItemStack book) {
-        return super.isBookEnchantable(stack, book) && EnchantmentHelper.getEnchantmentsForCrafting(book).keySet().stream()
-                .allMatch(enchantment -> supportsEnchantment(stack, enchantment));
-    }
-    @Override
-    public boolean isPrimaryItemFor(@NotNull ItemStack stack, @NotNull Holder<Enchantment> enchantment) {
-        return supportsEnchantment(stack, enchantment);
-    }
-
     @Override
     public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context,
                                 @NotNull List<Component> lines, @NotNull TooltipFlag flag) {

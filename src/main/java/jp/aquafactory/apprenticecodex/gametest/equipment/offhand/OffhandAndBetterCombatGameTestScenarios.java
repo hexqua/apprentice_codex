@@ -63,7 +63,6 @@ import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
-import static jp.aquafactory.apprenticecodex.gametest.enchantment.support.EnchantmentTestSupport.allRegisteredEnchantmentIds;
 import static jp.aquafactory.apprenticecodex.gametest.enchantment.support.EnchantmentTestSupport.assertExactEnchantmentSurfaces;
 import static jp.aquafactory.apprenticecodex.gametest.enchantment.support.EnchantmentTestSupport.expectedEnchantedCircletEnchantments;
 import static jp.aquafactory.apprenticecodex.gametest.enchantment.support.EnchantmentTestSupport.expectedOffhandEnchantments;
@@ -819,7 +818,6 @@ final class OffhandAndBetterCombatGameTestScenarios {
     }
     public static void offhandMagicItemsKeepExpectedEnchantmentSurfaces(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            var expectedBookEnchantments = allRegisteredEnchantmentIds(helper.getLevel().registryAccess());
             var stacks = getRegisteredItemStacks(item -> item instanceof AbstractOffhandMagicItem);
             helper.assertFalse(stacks.isEmpty(), "No items matched enchantment test category: Offhand Magic Item");
 
@@ -832,7 +830,7 @@ final class OffhandAndBetterCombatGameTestScenarios {
                         expectedOffhandEnchantments(),
                         expectedOffhandEnchantments(),
                         expectedOffhandEnchantments(),
-                        expectedBookEnchantments,
+                        expectedOffhandEnchantments(),
                         expectedOffhandEnchantments(),
                         "Offhand Magic Item " + BuiltInRegistries.ITEM.getKey(stack.getItem())
                     );
@@ -849,7 +847,7 @@ final class OffhandAndBetterCombatGameTestScenarios {
                     expectedEnchantments,
                     expectedEnchantments,
                     expectedEnchantments,
-                    allRegisteredEnchantmentIds(helper.getLevel().registryAccess()),
+                    expectedEnchantments,
                     expectedEnchantments,
                     "Enchanted Circlet"
             );

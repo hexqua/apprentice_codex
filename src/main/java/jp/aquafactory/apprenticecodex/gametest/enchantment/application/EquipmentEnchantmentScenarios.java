@@ -30,10 +30,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.enchantment.Enchantment;
-import static jp.aquafactory.apprenticecodex.gametest.enchantment.support.EnchantmentTestSupport.allRegisteredEnchantmentIds;
 import static jp.aquafactory.apprenticecodex.gametest.enchantment.support.EnchantmentTestSupport.collectAllowedEnchantments;
 import static jp.aquafactory.apprenticecodex.gametest.enchantment.support.EnchantmentTestSupport.createArmorProbeStack;
-import static jp.aquafactory.apprenticecodex.gametest.enchantment.support.EnchantmentTestSupport.createEnchantedBook;
 import static jp.aquafactory.apprenticecodex.gametest.enchantment.support.EnchantmentTestSupport.describeEnchantmentDifference;
 import static jp.aquafactory.apprenticecodex.gametest.enchantment.support.EnchantmentTestSupport.expectedSpellGunEnchantments;
 import static jp.aquafactory.apprenticecodex.gametest.enchantment.support.EnchantmentTestSupport.getRegisteredItemStacks;
@@ -160,7 +158,6 @@ final class EquipmentEnchantmentScenarios {
 
     public static void spellGunsKeepExpectedEnchantmentSurfaces(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            var expectedBookEnchantments = allRegisteredEnchantmentIds(helper.getLevel().registryAccess());
             var stacks = getRegisteredItemStacks(item -> item instanceof AbstractSpellGunItem);
             helper.assertFalse(stacks.isEmpty(), "No items matched enchantment test category: Spell Gun");
 
@@ -172,7 +169,7 @@ final class EquipmentEnchantmentScenarios {
                         expectedEnchantments,
                         expectedEnchantments,
                         expectedEnchantments,
-                        expectedBookEnchantments,
+                        expectedEnchantments,
                         expectedEnchantments,
                         "Spell Gun " + BuiltInRegistries.ITEM.getKey(stack.getItem())
                 );
@@ -205,9 +202,6 @@ final class EquipmentEnchantmentScenarios {
                 assertVanillaArmorEnchantmentSurface(helper, registryAccess, stack, referenceStack, "definition",
                         enchantment -> enchantment.value().canEnchant(stack),
                         enchantment -> enchantment.value().canEnchant(referenceStack));
-                assertVanillaArmorEnchantmentSurface(helper, registryAccess, stack, referenceStack, "book",
-                        enchantment -> item.isBookEnchantable(stack, createEnchantedBook(enchantment)),
-                        enchantment -> referenceStack.getItem().isBookEnchantable(referenceStack, createEnchantedBook(enchantment)));
                 testedArmorCount++;
             }
             helper.assertTrue(testedArmorCount > 0, "No Apprentice's Codex armor was found for vanilla enchantment checks");

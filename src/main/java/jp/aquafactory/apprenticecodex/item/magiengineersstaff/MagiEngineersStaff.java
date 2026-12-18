@@ -24,7 +24,6 @@ import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.ModList;
@@ -150,12 +149,6 @@ public final class MagiEngineersStaff extends Item implements GeoItem, WisdomPol
                 || MalumCompatibility.isSpiritPlunderSupported(stack, id)
                 || MalumCompatibility.isMagicCapableWeaponEnchantment(stack, id)
                 || MalumCompatibility.isReplenishingEnchantment(id);
-    }
-
-    @Override
-    public boolean isBookEnchantable(@NotNull ItemStack stack, @NotNull ItemStack book) {
-        return super.isBookEnchantable(stack, book) && EnchantmentHelper.getEnchantmentsForCrafting(book).keySet()
-                .stream().allMatch(enchantment -> supportsEnchantment(stack, enchantment));
     }
 
     @Override

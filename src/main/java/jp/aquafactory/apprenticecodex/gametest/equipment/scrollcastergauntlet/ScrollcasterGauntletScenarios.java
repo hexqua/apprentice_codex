@@ -984,8 +984,6 @@ public final class ScrollcasterGauntletScenarios {
                 helper.assertTrue(item.isPrimaryItemFor(gauntlet, supported),
                         "Scrollcaster Gauntlet enchanting table should support "
                                 + supported.unwrapKey().orElseThrow().location());
-                helper.assertTrue(item.isBookEnchantable(gauntlet, createEnchantedBook(supported)),
-                        "Scrollcaster Gauntlet anvil should support " + supported.unwrapKey().orElseThrow().location());
             }
             for (var rejected : List.of(efficiency, unbreaking, mending, plunder)) {
                 helper.assertFalse(item.supportsEnchantment(gauntlet, rejected),
