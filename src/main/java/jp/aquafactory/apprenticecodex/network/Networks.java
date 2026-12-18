@@ -34,6 +34,7 @@ import jp.aquafactory.apprenticecodex.network.packet.ClientOpenStorageStabilizer
 import jp.aquafactory.apprenticecodex.network.packet.ClientPsychicDriveGauntletsPacket;
 import jp.aquafactory.apprenticecodex.network.packet.ClientPsychicDriveGauntletsUsePacket;
 import jp.aquafactory.apprenticecodex.network.packet.ClientQuickcastCartridgePacket;
+import jp.aquafactory.apprenticecodex.network.packet.ClientSelectArchivistsGrimoirePagePacket;
 import jp.aquafactory.apprenticecodex.network.packet.ClientSpellMovementInputPacket;
 import jp.aquafactory.apprenticecodex.network.packet.ClientSpellgunCastPacket;
 import jp.aquafactory.apprenticecodex.network.packet.ClientSwingMagicAttackPacket;
@@ -136,7 +137,7 @@ import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
 
 public final class Networks {
-    private static final String PROTOCOL_VERSION = "127";
+    private static final String PROTOCOL_VERSION = "128";
     private static int nextPacketId = 0;
 
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
@@ -863,6 +864,9 @@ public final class Networks {
         CHANNEL.registerMessage(nextPacketId++, SyncQuickBlinkPacket.class,
                 SyncQuickBlinkPacket::encode, SyncQuickBlinkPacket::decode,
                 SyncQuickBlinkPacket::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(nextPacketId++, ClientSelectArchivistsGrimoirePagePacket.class,
+                ClientSelectArchivistsGrimoirePagePacket::encode, ClientSelectArchivistsGrimoirePagePacket::decode,
+                ClientSelectArchivistsGrimoirePagePacket::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
 
     }
 

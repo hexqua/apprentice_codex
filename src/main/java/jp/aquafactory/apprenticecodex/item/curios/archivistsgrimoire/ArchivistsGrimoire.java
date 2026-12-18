@@ -151,6 +151,28 @@ public class ArchivistsGrimoire extends Item implements ICurioItem, ISpellbook, 
         return false;
     }
 
+    public static PageSelection selectPage(ItemStack stack, int page) {
+        if (page < 1 || page > ROW_COUNT) {
+            return PageSelection.UNCHANGED;
+        }
+        var row = page - 1;
+        if (row >= getUnlockedRowCount(stack)) {
+            return PageSelection.LOCKED;
+        }
+        if (!hasScrollInRow(new ScrollInventory(stack), row)) {
+            return PageSelection.NO_SCROLL;
+        }
+        if (getSelectedRow(stack) == row) {
+            return PageSelection.UNCHANGED;
+        }
+        setSelectedRow(stack, row);
+        return PageSelection.CHANGED;
+    }
+
+    public enum PageSelection {
+        UNCHANGED, LOCKED, NO_SCROLL, CHANGED
+    }
+
     public static SpellData getVisibleSpell(ItemStack grimoireStack, int visibleSlot) {
         if (visibleSlot < 0 || visibleSlot >= COLUMN_COUNT) {
             return SpellData.EMPTY;

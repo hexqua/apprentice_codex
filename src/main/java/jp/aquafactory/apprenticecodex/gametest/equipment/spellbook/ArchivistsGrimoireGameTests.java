@@ -24,6 +24,11 @@ public final class ArchivistsGrimoireGameTests {
     }
 
     @GameTest(template = TEMPLATE)
+    public static void archivistsGrimoireDirectPageSelectionUsesEquippedBook(GameTestHelper helper) {
+        ArchivistsGrimoireScenarios.archivistsGrimoireDirectPageSelectionUsesEquippedBook(helper);
+    }
+
+    @GameTest(template = TEMPLATE)
     public static void archivistsGrimoireVisibleSpellsExposeOnlySelectedRow(GameTestHelper helper) {
         ArchivistsGrimoireScenarios.archivistsGrimoireVisibleSpellsExposeOnlySelectedRow(helper);
     }
