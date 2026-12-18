@@ -962,10 +962,7 @@ final class ScrollcasterGauntletScenarios {
                 helper.assertTrue(item.canApplyAtEnchantingTable(gauntlet, supported),
                         "Scrollcaster Gauntlet enchanting table should support "
                                 + ForgeRegistries.ENCHANTMENTS.getKey(supported));
-                helper.assertTrue(item.isBookEnchantable(
-                                gauntlet,
-                                createEnchantedBook(new EnchantmentInstance(supported, 1))
-                        ),
+                helper.assertTrue(supported.canEnchant(gauntlet),
                         "Scrollcaster Gauntlet anvil should support "
                                 + ForgeRegistries.ENCHANTMENTS.getKey(supported));
             }
@@ -977,8 +974,7 @@ final class ScrollcasterGauntletScenarios {
             )) {
                 helper.assertFalse(item.canApplyAtEnchantingTable(gauntlet, rejected),
                         "Scrollcaster Gauntlet should reject " + ForgeRegistries.ENCHANTMENTS.getKey(rejected));
-                helper.assertFalse(item.isBookEnchantable(gauntlet,
-                                createEnchantedBook(new EnchantmentInstance(rejected, 1))),
+                helper.assertFalse(rejected.canEnchant(gauntlet),
                         "Scrollcaster Gauntlet enchanted book should reject " + ForgeRegistries.ENCHANTMENTS.getKey(rejected));
                 helper.assertFalse(((NonDamageableAnvilMergeItem) item).isAnvilMergeEnchantmentAllowed(gauntlet, rejected),
                         "Scrollcaster Gauntlet anvil merge should reject " + ForgeRegistries.ENCHANTMENTS.getKey(rejected));
@@ -1001,11 +997,6 @@ final class ScrollcasterGauntletScenarios {
                 helper.assertTrue(animated != null, "Malum Animated enchantment should be registered");
                 helper.assertFalse(item.canApplyAtEnchantingTable(gauntlet, animated),
                         "Scrollcaster Gauntlet should reject Malum Animated on 1.20.1");
-                helper.assertFalse(item.isBookEnchantable(
-                                gauntlet,
-                                createEnchantedBook(new EnchantmentInstance(animated, 1))
-                        ),
-                        "Scrollcaster Gauntlet anvil should reject Malum Animated on 1.20.1");
                 helper.assertFalse(((NonDamageableAnvilMergeItem) item)
                                 .isAnvilMergeEnchantmentAllowed(gauntlet, animated),
                         "Scrollcaster Gauntlet anvil merge should reject Malum Animated on 1.20.1");

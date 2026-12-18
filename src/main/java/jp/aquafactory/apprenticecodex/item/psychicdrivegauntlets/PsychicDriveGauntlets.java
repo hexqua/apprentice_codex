@@ -33,7 +33,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
@@ -110,12 +109,6 @@ public class PsychicDriveGauntlets extends Item implements GeoItem, WisdomPolicy
         return enchantment == EnchantmentRegistry.WISDOM.get()
                 || "malum:spirit_plunder".equals(String.valueOf(id)) || MalumHauntedCompat.isHauntedEnchantment(id)
                 || enchantment.canApplyAtEnchantingTable(new ItemStack(Items.DIAMOND_SWORD));
-    }
-
-    @Override
-    public boolean isBookEnchantable(@NotNull ItemStack stack, @NotNull ItemStack book) {
-        return super.isBookEnchantable(stack, book) && EnchantmentHelper.getEnchantments(book)
-                .keySet().stream().allMatch(enchantment -> canApplyAtEnchantingTable(stack, enchantment));
     }
 
     @Override

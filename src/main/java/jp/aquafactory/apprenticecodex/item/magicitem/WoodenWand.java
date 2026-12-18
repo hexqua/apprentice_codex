@@ -23,7 +23,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -123,17 +122,6 @@ public final class WoodenWand extends Item implements UniqueItem, WisdomPolicy, 
         return enchantment.canApplyAtEnchantingTable(DURABILITY_ENCHANTMENT_PROBE)
                 || enchantment == EnchantmentRegistry.WISDOM.get()
                 || enchantment == EnchantmentRegistry.PLUNDER.get();
-    }
-
-    @Override
-    public boolean isBookEnchantable(@NotNull ItemStack stack, @NotNull ItemStack book) {
-        if (!super.isBookEnchantable(stack, book)) {
-            return false;
-        }
-
-        var enchantments = EnchantmentHelper.getEnchantments(book);
-        return enchantments.isEmpty()
-                || enchantments.keySet().stream().allMatch(enchantment -> canApplyAtEnchantingTable(stack, enchantment));
     }
 
     @Override

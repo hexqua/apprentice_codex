@@ -237,8 +237,6 @@ public final class EnchantmentApplicationGameTestScenarios {
         var stack = new ItemStack(ItemRegistry.SMASHCAST_SCEPTER.get());
         assertExactEnchantmentSurfaces(helper, stack,
                 expectedSmashcastScepterEnchantingTableEnchantments(stack),
-                expectedSmashcastScepterBookEnchantments(stack),
-                expectedSmashcastScepterBookEnchantments(stack),
                 "Smashcast Scepter");
     }
 
@@ -251,7 +249,7 @@ public final class EnchantmentApplicationGameTestScenarios {
         if (ModList.get().isLoaded("spectrum")) {
             anvil.add(ResourceLocation.fromNamespaceAndPath("spectrum", "inventory_insertion"));
         }
-        assertExactEnchantmentSurfaces(helper, stack, table, expectedElementalBowBookEnchantments(), anvil,
+        assertExactEnchantmentSurfaces(helper, stack, table, anvil,
                 "Elemental Bow");
         var potatoRecovery = ForgeRegistries.ENCHANTMENTS.getValue(CREATE_POTATO_RECOVERY);
         if (potatoRecovery != null) {
@@ -282,7 +280,6 @@ public final class EnchantmentApplicationGameTestScenarios {
     }
 
     static void assertOffhandSurfaces(GameTestHelper helper) {
-        var allEnchantments = collectAllowedEnchantments(enchantment -> true);
         var offhandStacks = ItemRegistry.ITEMS.getEntries().stream()
                 .map(RegistryObject::get)
                 .filter(item -> item instanceof AbstractOffhandMagicItem)
@@ -291,13 +288,13 @@ public final class EnchantmentApplicationGameTestScenarios {
         helper.assertFalse(offhandStacks.isEmpty(), "No items matched enchantment test category: Offhand Magic Item");
         for (var stack : offhandStacks) {
             var expected = expectedOffhandEnchantments();
-            assertExactEnchantmentSurfaces(helper, stack, expected, allEnchantments, expected,
+            assertExactEnchantmentSurfaces(helper, stack, expected, expected,
                     "Offhand Magic Item " + ForgeRegistries.ITEMS.getKey(stack.getItem()));
         }
 
         var circlet = new ItemStack(ItemRegistry.ENCHANTED_CIRCLET.get());
         var expectedCirclet = expectedEnchantedCircletEnchantments();
-        assertExactEnchantmentSurfaces(helper, circlet, expectedCirclet, allEnchantments, expectedCirclet,
+        assertExactEnchantmentSurfaces(helper, circlet, expectedCirclet, expectedCirclet,
                 "Enchanted Circlet");
     }
 
@@ -466,8 +463,6 @@ public final class EnchantmentApplicationGameTestScenarios {
     ) {
         helper.assertTrue(stack.getItem().canApplyAtEnchantingTable(stack, enchantment) == expected,
                 "Focus Staffbow enchanting-table rule changed for " + name);
-        helper.assertTrue(stack.getItem().isBookEnchantable(stack, createEnchantedBook(enchantment)) == expected,
-                "Focus Staffbow enchanted-book rule changed for " + name);
         helper.assertTrue(item.isAnvilMergeEnchantmentAllowed(stack, enchantment) == expected,
                 "Focus Staffbow anvil rule changed for " + name);
     }
@@ -510,8 +505,6 @@ public final class EnchantmentApplicationGameTestScenarios {
         var stack = new ItemStack(ItemRegistry.ELEMENTAL_BOW.get());
         helper.assertTrue(stack.getItem().canApplyAtEnchantingTable(stack, EnchantmentRegistry.SYNTHESIS.get()),
                 "Elemental Bow should accept Synthesis at the enchanting table");
-        helper.assertTrue(stack.getItem().isBookEnchantable(stack, createEnchantedBook(EnchantmentRegistry.SYNTHESIS.get())),
-                "Elemental Bow should accept Synthesis from enchanted books");
         helper.assertFalse(EnchantmentRegistry.SYNTHESIS.get().isCompatibleWith(Enchantments.INFINITY_ARROWS),
                 "Synthesis should be incompatible with Infinity");
         helper.assertFalse(EnchantmentRegistry.SYNTHESIS.get().isCompatibleWith(Enchantments.MENDING),
@@ -530,8 +523,6 @@ public final class EnchantmentApplicationGameTestScenarios {
 
         var pastelTable = collectAllowedEnchantments(enchantment ->
                 pastel.getItem().canApplyAtEnchantingTable(pastel, enchantment));
-        var pastelBooks = collectAllowedEnchantments(enchantment ->
-                pastel.getItem().isBookEnchantable(pastel, createEnchantedBook(enchantment)));
         for (var entry : List.of(
                 Map.entry("Multicast Echo Staff", multicast),
                 Map.entry("Zenith Staff", zenith),
@@ -542,11 +533,6 @@ public final class EnchantmentApplicationGameTestScenarios {
                     stack.getItem().canApplyAtEnchantingTable(stack, enchantment));
             helper.assertTrue(pastelTable.equals(table),
                     entry.getKey() + " enchanting-table surface should match Pastel Staff");
-
-            var books = collectAllowedEnchantments(enchantment ->
-                    stack.getItem().isBookEnchantable(stack, createEnchantedBook(enchantment)));
-            helper.assertTrue(pastelBooks.equals(books),
-                    entry.getKey() + " book surface should match Pastel Staff");
         }
     }
 
@@ -566,25 +552,22 @@ public final class EnchantmentApplicationGameTestScenarios {
                 continue;
             }
             var table = stack.getItem().canApplyAtEnchantingTable(stack, enchantment);
-            var book = stack.getItem().isBookEnchantable(stack, createEnchantedBook(enchantment));
             if ("minecraft".equals(id.getNamespace())) {
                 var expected = expectedVanilla.contains(id);
                 helper.assertTrue(table == expected, itemName + " vanilla table rule changed for " + id);
-                helper.assertTrue(book == expected, itemName + " vanilla book rule changed for " + id);
             }
             if (isDurabilityTargetEnchantment(enchantment)) {
                 helper.assertFalse(table, itemName + " should reject durability enchantment " + id);
-                helper.assertFalse(book, itemName + " should reject durability book " + id);
             }
             if (MALUM_HAUNTED.equals(id) || MALUM_SPIRIT_PLUNDER.equals(id)
                     || enchantment == EnchantmentRegistry.WISDOM.get()) {
-                helper.assertTrue(table && book, itemName + " should allow " + id);
+                helper.assertTrue(table, itemName + " should allow " + id);
             }
             if (MALUM_REPLENISHING.equals(id)) {
-                helper.assertTrue(table && book, itemName + " should allow " + id);
+                helper.assertTrue(table, itemName + " should allow " + id);
             }
             if (MALUM_ANIMATED.equals(id)) {
-                helper.assertFalse(table || book, itemName + " should reject " + id);
+                helper.assertFalse(table, itemName + " should reject " + id);
             }
         }
     }
@@ -629,8 +612,6 @@ public final class EnchantmentApplicationGameTestScenarios {
         var item = stack.getItem();
         helper.assertTrue(item.canApplyAtEnchantingTable(stack, replenishing),
                 itemName + " should accept Replenishing at the enchanting table");
-        helper.assertTrue(item.isBookEnchantable(stack, createEnchantedBook(replenishing)),
-                itemName + " should accept a Replenishing enchanted book");
         if (item instanceof NonDamageableAnvilMergeItem mergeItem) {
             helper.assertTrue(mergeItem.isAnvilMergeEnchantmentAllowed(stack, replenishing),
                     itemName + " should accept Replenishing in an anvil merge");
@@ -728,10 +709,6 @@ public final class EnchantmentApplicationGameTestScenarios {
         return expected;
     }
 
-    static Set<ResourceLocation> expectedSmashcastScepterBookEnchantments(ItemStack stack) {
-        return new LinkedHashSet<>(expectedSmashcastScepterEnchantingTableEnchantments(stack));
-    }
-
     static Set<ResourceLocation> expectedManaForceBladeEnchantments(ItemStack stack) {
         var expected = swordEnchantments(true);
         expected.addAll(registryIdSet(EnchantmentRegistry.SURGE, EnchantmentRegistry.ATTUNEMENT,
@@ -792,15 +769,6 @@ public final class EnchantmentApplicationGameTestScenarios {
     static Set<ResourceLocation> expectedElementalBowEnchantments() {
         var bow = new ItemStack(Items.BOW);
         var expected = collectAllowedEnchantments(enchantment -> Items.BOW.canApplyAtEnchantingTable(bow, enchantment));
-        expected.addAll(registryIdSet(EnchantmentRegistry.TRANSCENDENCE, EnchantmentRegistry.WISDOM,
-                EnchantmentRegistry.PLUNDER, EnchantmentRegistry.SYNTHESIS));
-        return expected;
-    }
-
-    static Set<ResourceLocation> expectedElementalBowBookEnchantments() {
-        var bow = new ItemStack(Items.BOW);
-        var expected = collectAllowedEnchantments(enchantment ->
-                Items.BOW.isBookEnchantable(bow, createEnchantedBook(enchantment)));
         expected.addAll(registryIdSet(EnchantmentRegistry.TRANSCENDENCE, EnchantmentRegistry.WISDOM,
                 EnchantmentRegistry.PLUNDER, EnchantmentRegistry.SYNTHESIS));
         return expected;

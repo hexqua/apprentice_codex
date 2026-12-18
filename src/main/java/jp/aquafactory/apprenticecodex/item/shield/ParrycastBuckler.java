@@ -54,7 +54,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import org.jetbrains.annotations.NotNull;
@@ -280,13 +279,6 @@ public class ParrycastBuckler extends AbstractImbueShieldItem
                 enchantment.canApplyAtEnchantingTable(SHIELD_ENCHANTMENT_PROBE)
                 || enchantment == EnchantmentRegistry.WISDOM.get());
 
-    }
-
-    @Override
-    public boolean isBookEnchantable(ItemStack stack, ItemStack book) {
-        if (!super.isBookEnchantable(stack, book)) return false;
-        var enchantments = EnchantmentHelper.getEnchantments(book);
-        return enchantments.isEmpty() || enchantments.keySet().stream().allMatch(e -> canApplyAtEnchantingTable(stack, e));
     }
 
     @Override

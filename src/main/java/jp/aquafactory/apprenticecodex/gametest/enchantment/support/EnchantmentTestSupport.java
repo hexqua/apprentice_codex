@@ -18,7 +18,6 @@ import net.minecraftforge.registries.RegistryObject;
 import java.util.*;
 import java.util.function.Function;
 import java.util.function.Predicate;
-import java.util.stream.Collectors;
 
 import static jp.aquafactory.apprenticecodex.gametest.enchantment.application.EnchantmentApplicationGameTestScenarios.swordEnchantments;
 import static jp.aquafactory.apprenticecodex.gametest.integration.malum.EnchantmentApplicationGameTestSupport.MALUM_REPLENISHING;
@@ -178,13 +177,11 @@ public final class EnchantmentTestSupport {
                 .toList();
         helper.assertFalse(stacks.isEmpty(), "No items matched enchantment test category: " + categoryName);
 
-        var expectedBookEnchantments = getRegisteredEnchantmentIds();
         for (var stack : stacks) {
             assertExactEnchantmentSurfaces(
                     helper,
                     stack,
                     expectedEnchantingTableEnchantmentsResolver.apply(stack),
-                    expectedBookEnchantments,
                     expectedAnvilEnchantmentsResolver.apply(stack),
                     categoryName + " " + ForgeRegistries.ITEMS.getKey(stack.getItem())
             );
@@ -201,8 +198,7 @@ public final class EnchantmentTestSupport {
                 helper,
                 stack,
                 expectedEnchantments,
-                expectedEnchantments,
-                expectedEnchantments,
+                null,
                 itemName
         );
     }
@@ -211,7 +207,6 @@ public final class EnchantmentTestSupport {
             GameTestHelper helper,
             ItemStack stack,
             Set<ResourceLocation> expectedEnchantingTableEnchantments,
-            Set<ResourceLocation> expectedBookEnchantments,
             Set<ResourceLocation> expectedAnvilEnchantments,
             String itemName
     ) {
@@ -223,19 +218,12 @@ public final class EnchantmentTestSupport {
                 itemName + " enchanting-table enchantments changed: "
                         + EnchantmentApplicationGameTestSupport.describeEnchantmentDifference(expectedEnchantingTableEnchantments, actualEnchantingTableEnchantments));
 
-        var actualBookEnchantments = collectAllowedEnchantments(
-                enchantment -> item.isBookEnchantable(stack, EnchantmentApplicationGameTestSupport.createEnchantedBook(enchantment))
-        );
-        helper.assertTrue(actualBookEnchantments.equals(expectedBookEnchantments),
-                itemName + " book enchantments changed: "
-                        + EnchantmentApplicationGameTestSupport.describeEnchantmentDifference(expectedBookEnchantments, actualBookEnchantments));
-
-        var actualAnvilEnchantments = collectAllowedEnchantments(enchantment ->
-                item.isBookEnchantable(stack, EnchantmentApplicationGameTestSupport.createEnchantedBook(enchantment))
-                        && enchantment.canEnchant(stack));
-        helper.assertTrue(actualAnvilEnchantments.equals(expectedAnvilEnchantments),
-                itemName + " anvil enchantments changed: "
-                        + EnchantmentApplicationGameTestSupport.describeEnchantmentDifference(expectedAnvilEnchantments, actualAnvilEnchantments));
+        if (expectedAnvilEnchantments != null) {
+            var actualAnvilEnchantments = collectAllowedEnchantments(enchantment -> enchantment.canEnchant(stack));
+            helper.assertTrue(actualAnvilEnchantments.equals(expectedAnvilEnchantments),
+                    itemName + " anvil applicability changed: "
+                            + EnchantmentApplicationGameTestSupport.describeEnchantmentDifference(expectedAnvilEnchantments, actualAnvilEnchantments));
+        }
 
         if (!(item instanceof NonDamageableAnvilMergeItem mergeItem)) {
             return;
@@ -244,9 +232,9 @@ public final class EnchantmentTestSupport {
         var actualSameItemAnvilEnchantments = collectAllowedEnchantments(
                 enchantment -> mergeItem.isAnvilMergeEnchantmentAllowed(stack, enchantment)
         );
-        helper.assertTrue(actualSameItemAnvilEnchantments.equals(expectedAnvilEnchantments),
+        helper.assertTrue(actualSameItemAnvilEnchantments.equals(expectedEnchantingTableEnchantments),
                 itemName + " same-item anvil enchantments changed: "
-                        + EnchantmentApplicationGameTestSupport.describeEnchantmentDifference(expectedAnvilEnchantments, actualSameItemAnvilEnchantments));
+                        + EnchantmentApplicationGameTestSupport.describeEnchantmentDifference(expectedEnchantingTableEnchantments, actualSameItemAnvilEnchantments));
     }
 
     public static Set<ResourceLocation> collectAllowedEnchantments(Predicate<Enchantment> predicate) {
@@ -264,13 +252,6 @@ public final class EnchantmentTestSupport {
         return ForgeRegistries.ENCHANTMENTS.getValues().stream()
                 .sorted(Comparator.comparing(enchantment -> String.valueOf(ForgeRegistries.ENCHANTMENTS.getKey(enchantment))))
                 .toList();
-    }
-
-    static Set<ResourceLocation> getRegisteredEnchantmentIds() {
-        return getRegisteredEnchantments().stream()
-                .map(ForgeRegistries.ENCHANTMENTS::getKey)
-                .filter(Objects::nonNull)
-                .collect(Collectors.toCollection(LinkedHashSet::new));
     }
 
     public static boolean isDurabilityTargetEnchantment(Enchantment enchantment) {

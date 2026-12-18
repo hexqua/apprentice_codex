@@ -247,17 +247,6 @@ public final class ChargedTwinBladeStaff extends Item implements GeoItem, NonDam
     }
 
     @Override
-    public boolean isBookEnchantable(ItemStack stack, ItemStack book) {
-        if (!super.isBookEnchantable(stack, book)) {
-            return false;
-        }
-
-        var enchantments = EnchantmentHelper.getEnchantments(book);
-        return enchantments.isEmpty() || enchantments.keySet().stream()
-                .allMatch(enchantment -> canApplyAtEnchantingTable(stack, enchantment));
-    }
-
-    @Override
     public boolean isAnvilMergeEnchantmentAllowed(ItemStack stack, Enchantment enchantment) {
         return canApplyAtEnchantingTable(stack, enchantment);
     }

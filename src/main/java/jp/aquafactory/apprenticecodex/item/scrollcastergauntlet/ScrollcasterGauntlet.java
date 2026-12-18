@@ -60,7 +60,6 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -216,16 +215,6 @@ public final class ScrollcasterGauntlet extends Item implements GeoItem, UniqueI
     @Override
     public boolean canApplyAtEnchantingTable(ItemStack stack, Enchantment enchantment) {
         return isSupportedEnchantment(stack, enchantment);
-    }
-
-    @Override
-    public boolean isBookEnchantable(ItemStack stack, ItemStack book) {
-        if (!super.isBookEnchantable(stack, book)) {
-            return false;
-        }
-        var enchantments = EnchantmentHelper.getEnchantments(book);
-        return enchantments.isEmpty()
-                || enchantments.keySet().stream().allMatch(enchantment -> isSupportedEnchantment(stack, enchantment));
     }
 
     @Override
