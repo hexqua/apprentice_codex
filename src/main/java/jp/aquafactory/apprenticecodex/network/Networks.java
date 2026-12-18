@@ -11,7 +11,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 public final class Networks {
-    private static final String PROTOCOL_VERSION = "138";
+    private static final String PROTOCOL_VERSION = "139";
 
     private Networks() {
     }
@@ -136,6 +136,11 @@ public final class Networks {
                 ClientChangeArchivistsGrimoireRowPacket.TYPE,
                 ClientChangeArchivistsGrimoireRowPacket.STREAM_CODEC,
                 ClientChangeArchivistsGrimoireRowPacket::handle
+        );
+        registrar.playToServer(
+                ClientSelectArchivistsGrimoirePagePacket.TYPE,
+                ClientSelectArchivistsGrimoirePagePacket.STREAM_CODEC,
+                ClientSelectArchivistsGrimoirePagePacket::handle
         );
         registrar.playToServer(
                 ClientOpenSpellcasterAccessoryCasePacket.TYPE,
