@@ -46,7 +46,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
@@ -240,12 +239,6 @@ public final class ManaForceReleaseDevice extends Item implements GeoItem, Wisdo
                     || MalumHauntedCompat.isAnimatedEnchantment(id))
                 || "malum:replenishing".equals(String.valueOf(id));
     }
-    @Override
-    public boolean isBookEnchantable(@NotNull ItemStack stack, @NotNull ItemStack book) {
-        return super.isBookEnchantable(stack, book) && EnchantmentHelper.getEnchantments(book).keySet().stream()
-                .allMatch(enchantment -> canApplyAtEnchantingTable(stack, enchantment));
-    }
-
     @Override
     public void appendHoverText(@NotNull ItemStack stack, Level level,
                                 @NotNull List<Component> lines, @NotNull TooltipFlag flag) {

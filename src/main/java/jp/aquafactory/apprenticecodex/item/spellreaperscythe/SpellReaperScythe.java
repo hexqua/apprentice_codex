@@ -134,17 +134,6 @@ public final class SpellReaperScythe extends SwordItem
     }
 
     @Override
-    public boolean isBookEnchantable(@NotNull ItemStack stack, @NotNull ItemStack book) {
-        if (!super.isBookEnchantable(stack, book)) {
-            return false;
-        }
-
-        var enchantments = EnchantmentHelper.getEnchantments(book);
-        return enchantments.isEmpty() || enchantments.keySet().stream()
-                .allMatch(enchantment -> canApplyAtEnchantingTable(stack, enchantment));
-    }
-
-    @Override
     public @NotNull InteractionResultHolder<ItemStack> use(
             @NotNull Level level,
             @NotNull Player player,

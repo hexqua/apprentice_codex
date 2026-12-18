@@ -32,7 +32,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -344,14 +343,6 @@ public final class SmashcastScepter extends AbstractImbuedMagicWeaponItem
             return true;
         }
 
-        if (EnchantmentRegistry.COMPRESS.isPresent() && enchantment == EnchantmentRegistry.COMPRESS.get()) {
-            return true;
-        }
-
-        if (EnchantmentRegistry.RELEASE.isPresent() && enchantment == EnchantmentRegistry.RELEASE.get()) {
-            return true;
-        }
-
         return (EnchantmentRegistry.WISDOM.isPresent() && enchantment == EnchantmentRegistry.WISDOM.get())
                 || (EnchantmentRegistry.PLUNDER.isPresent() && enchantment == EnchantmentRegistry.PLUNDER.get())
                 || MALUM_REPLENISHING.equals(enchantmentId)
@@ -359,21 +350,8 @@ public final class SmashcastScepter extends AbstractImbuedMagicWeaponItem
     }
 
     @Override
-    public boolean isBookEnchantable(ItemStack stack, ItemStack book) {
-        var enchantments = EnchantmentHelper.getEnchantments(book);
-        if (enchantments.isEmpty()) {
-            return false;
-        }
-
-        return enchantments.keySet().stream()
-                .allMatch(enchantment -> canApplyAtEnchantingTable(stack, enchantment)
-                        || (EnchantmentRegistry.RELEASE.isPresent() && enchantment == EnchantmentRegistry.RELEASE.get()));
-    }
-
-    @Override
     public boolean isAnvilMergeEnchantmentAllowed(ItemStack stack, Enchantment enchantment) {
-        return canApplyAtEnchantingTable(stack, enchantment)
-                || (EnchantmentRegistry.RELEASE.isPresent() && enchantment == EnchantmentRegistry.RELEASE.get());
+        return canApplyAtEnchantingTable(stack, enchantment);
     }
 
     @Override

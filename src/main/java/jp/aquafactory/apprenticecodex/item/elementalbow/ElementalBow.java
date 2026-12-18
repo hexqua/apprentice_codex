@@ -50,7 +50,6 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.api.distmarker.Dist;
@@ -363,12 +362,6 @@ public class ElementalBow extends BowItem implements GeoItem, StoredSpellCalibra
     public boolean canApplyAtEnchantingTable(ItemStack stack, Enchantment enchantment) {
         return Items.BOW.canApplyAtEnchantingTable(ENCHANTMENT_PROBE_STACK, enchantment)
                 || isSupportedAdditionalElementalBowEnchantment(enchantment);
-    }
-
-    @Override
-    public boolean isBookEnchantable(ItemStack stack, ItemStack book) {
-        return Items.BOW.isBookEnchantable(ENCHANTMENT_PROBE_STACK, book)
-                || bookContainsOnlySupportedAdditionalElementalBowEnchantments(book);
     }
 
     @Override
@@ -1562,12 +1555,6 @@ public class ElementalBow extends BowItem implements GeoItem, StoredSpellCalibra
                 || (EnchantmentRegistry.WISDOM.isPresent() && enchantment == EnchantmentRegistry.WISDOM.get())
                 || (EnchantmentRegistry.PLUNDER.isPresent() && enchantment == EnchantmentRegistry.PLUNDER.get())
                 || (EnchantmentRegistry.SYNTHESIS.isPresent() && enchantment == EnchantmentRegistry.SYNTHESIS.get());
-    }
-
-    private static boolean bookContainsOnlySupportedAdditionalElementalBowEnchantments(ItemStack book) {
-        var enchantments = EnchantmentHelper.getEnchantments(book);
-        return !enchantments.isEmpty()
-                && enchantments.keySet().stream().allMatch(ElementalBow::isSupportedAdditionalElementalBowEnchantment);
     }
 
     private record SpellCastProfile(AbstractSpell spell, int spellLevel) {
