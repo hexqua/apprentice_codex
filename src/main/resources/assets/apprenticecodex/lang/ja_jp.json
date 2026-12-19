@@ -3,6 +3,14 @@
 
   "key.categories.apprenticecodex": "Apprentice's Codex",
   "key.apprenticecodex.quickcast_cartridge": "カートリッジから詠唱",
+  "key.apprenticecodex.archivists_switch_previous": "司書の魔導書: 前のページへ",
+  "key.apprenticecodex.archivists_switch_next": "司書の魔導書: 次のページへ",
+  "key.apprenticecodex.archivists_switch_page_1": "司書の魔導書: ページ1へ",
+  "key.apprenticecodex.archivists_switch_page_2": "司書の魔導書: ページ2へ",
+  "key.apprenticecodex.archivists_switch_page_3": "司書の魔導書: ページ3へ",
+  "key.apprenticecodex.archivists_switch_page_4": "司書の魔導書: ページ4へ",
+  "key.apprenticecodex.archivists_switch_page_5": "司書の魔導書: ページ5へ",
+  "key.apprenticecodex.archivists_switch_page_6": "司書の魔導書: ページ6へ",
 
   "curios.identifier.feet": "足",
   "curios.modifiers.feet": "足に装備した時:",
@@ -1303,6 +1311,8 @@
   "ui.apprenticecodex.wavering_star.not_found_mantle": "魔力を放出する外套が見つからない...",
   "ui.apprenticecodex.wavering_star.conflict": "他の魔法と干渉して外套が無効化されている！",
   "ui.apprenticecodex.wavering_star.error_recovery_mode": "外套の魔力が回復しきっていない！",
+  "ui.apprenticecodex.archivists_grimoire.invalid_no_scroll": "そのページにはスクロールがセットされていない！",
+  "ui.apprenticecodex.archivists_grimoire.invalid_swtich_locked": "装備中の司書の魔導書はそのページまで追加されていない！",
 
   "ui.apprenticecodex.common.cannot_use_offhand": "%sはオフハンドで使用できない！",
   "ui.apprenticecodex.swingcast.cannot_swing_cast": "%sは打撃詠唱できない！",

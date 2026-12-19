@@ -3,6 +3,14 @@
 
   "key.categories.apprenticecodex": "Apprentice's Codex",
   "key.apprenticecodex.quickcast_cartridge": "快捷施法弹匣",
+  "key.apprenticecodex.archivists_switch_previous": "档案管理员魔导书：上一页",
+  "key.apprenticecodex.archivists_switch_next": "档案管理员魔导书：下一页",
+  "key.apprenticecodex.archivists_switch_page_1": "档案管理员魔导书：跳转到第 1 页",
+  "key.apprenticecodex.archivists_switch_page_2": "档案管理员魔导书：跳转到第 2 页",
+  "key.apprenticecodex.archivists_switch_page_3": "档案管理员魔导书：跳转到第 3 页",
+  "key.apprenticecodex.archivists_switch_page_4": "档案管理员魔导书：跳转到第 4 页",
+  "key.apprenticecodex.archivists_switch_page_5": "档案管理员魔导书：跳转到第 5 页",
+  "key.apprenticecodex.archivists_switch_page_6": "档案管理员魔导书：跳转到第 6 页",
 
   "curios.identifier.feet": "脚饰",
   "curios.modifiers.feet": "佩戴脚饰时：",
@@ -1381,6 +1389,8 @@
   "ui.apprenticecodex.mana_force_release_device.cannot_use_offhand": "%s只能在主手使用！",
   "ui.apprenticecodex.mana_force_release_device.insufficient_mana": "至少需要%s法力！",
   "ui.apprenticecodex.mana_force_release_device.cancel_by_insufficient_mana": "法力不足，充能已中断！",
+  "ui.apprenticecodex.archivists_grimoire.invalid_no_scroll": "该页没有放置任何卷轴！",
+  "ui.apprenticecodex.archivists_grimoire.invalid_swtich_locked": "你装备的档案管理员魔导书尚未解锁该页！",
 
   "ui.apprenticecodex.spell_selector.empty": "无可选法术",
   "ui.apprenticecodex.luminous_device.clean.desc": "清理附近由魔法师召唤的光源",

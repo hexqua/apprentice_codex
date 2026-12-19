@@ -1,5 +1,6 @@
 package jp.aquafactory.apprenticecodex.gametest.equipment.spellbook;
 
+import com.mojang.authlib.GameProfile;
 import io.redspace.ironsspellbooks.api.magic.SpellSelectionManager;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
@@ -11,10 +12,13 @@ import jp.aquafactory.apprenticecodex.config.item.ArchivistsGrimoireServerConfig
 import jp.aquafactory.apprenticecodex.item.curios.CuriosSlotConstants;
 import jp.aquafactory.apprenticecodex.item.curios.archivistsgrimoire.ArchivistsGrimoire;
 import jp.aquafactory.apprenticecodex.item.curios.archivistsgrimoire.ArchivistsGrimoireMenu;
+import jp.aquafactory.apprenticecodex.network.packet.ClientSelectArchivistsGrimoirePagePacket;
 import jp.aquafactory.apprenticecodex.registry.ItemRegistry;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
@@ -22,7 +26,12 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraftforge.common.util.FakePlayer;
 import top.theillusivec4.curios.api.SlotContext;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
 
 import static jp.aquafactory.apprenticecodex.gametest.equipment.spelldispenser.support.SpellDispenserTestSupport.createSpellScroll;
 import static jp.aquafactory.apprenticecodex.gametest.support.AttributeTestSupport.assertCurioModifierAmount;
@@ -103,6 +112,55 @@ final class ArchivistsGrimoireScenarios {
                     "Archivist's Grimoire should ignore zero row delta");
             helper.assertTrue(ArchivistsGrimoire.getSelectedRow(grimoireStack) == 5,
                     "Archivist's Grimoire zero delta should not change the selected row");
+        });
+    }
+
+    static void archivistsGrimoireDirectPageSelectionUsesEquippedBook(GameTestHelper helper) {
+        helper.succeedIf(() -> {
+            var grimoire = new ItemStack(ItemRegistry.ARCHIVISTS_GRIMOIRE.get());
+            ArchivistsGrimoire.setUpgradeCount(grimoire, 4);
+            var inventory = new ArchivistsGrimoire.ScrollInventory(grimoire);
+            inventory.setStackInSlot(ArchivistsGrimoire.COLUMN_COUNT, createSpellScroll(SpellRegistry.HEAL_SPELL.get()));
+            inventory.setStackInSlot(ArchivistsGrimoire.COLUMN_COUNT * 4, createSpellScroll(SpellRegistry.MAGIC_MISSILE_SPELL.get()));
+            inventory.setStackInSlot(ArchivistsGrimoire.COLUMN_COUNT * 5, createSpellScroll(SpellRegistry.FIRE_BREATH_SPELL.get()));
+            ArchivistsGrimoire.setSelectedRow(grimoire, 1);
+
+            var messages = new ArrayList<Component>();
+            var equippedPlayer = new FakePlayer(helper.getLevel(), new GameProfile(UUID.randomUUID(), "grimoire_pages")) {
+                @Override
+                public void displayClientMessage(Component message, boolean actionBar) {
+                    helper.assertTrue(actionBar, "Page selection errors should be shown on the action bar");
+                    messages.add(message);
+                }
+            };
+            var heldCopy = grimoire.copy();
+            equippedPlayer.setItemInHand(InteractionHand.MAIN_HAND, heldCopy);
+            equipCurio(equippedPlayer, Curios.SPELLBOOK_SLOT, grimoire);
+
+            var selectPageFive = new ClientSelectArchivistsGrimoirePagePacket(5);
+            selectPageFive.selectEquippedPage(equippedPlayer);
+            helper.assertTrue(ArchivistsGrimoire.getSelectedRow(grimoire) == 4,
+                    "Direct page selection should jump from page two to page five");
+            helper.assertTrue(ArchivistsGrimoire.getSelectedRow(heldCopy) == 1,
+                    "Direct page selection should only change the equipped Grimoire");
+
+            var heldOnlyPlayer = createEquipmentTestPlayer(helper, new BlockPos(0, 2, 0), "grimoire_held");
+            heldOnlyPlayer.setItemInHand(InteractionHand.MAIN_HAND, heldCopy);
+            selectPageFive.selectEquippedPage(heldOnlyPlayer);
+            helper.assertTrue(ArchivistsGrimoire.getSelectedRow(heldCopy) == 1,
+                    "Direct page selection should ignore a Grimoire that is only held");
+
+            selectPageFive.selectEquippedPage(equippedPlayer);
+            new ClientSelectArchivistsGrimoirePagePacket(0).selectEquippedPage(equippedPlayer);
+            new ClientSelectArchivistsGrimoirePagePacket(7).selectEquippedPage(equippedPlayer);
+            new ClientSelectArchivistsGrimoirePagePacket(3).selectEquippedPage(equippedPlayer);
+            new ClientSelectArchivistsGrimoirePagePacket(6).selectEquippedPage(equippedPlayer);
+            helper.assertTrue(ArchivistsGrimoire.getSelectedRow(grimoire) == 4,
+                    "Selecting an empty, locked, invalid, or already selected page should preserve page five");
+            helper.assertTrue(messages.equals(List.of(
+                            Component.translatable("ui.apprenticecodex.archivists_grimoire.invalid_no_scroll").withStyle(ChatFormatting.RED),
+                            Component.translatable("ui.apprenticecodex.archivists_grimoire.invalid_swtich_locked").withStyle(ChatFormatting.RED))),
+                    "Only empty and locked pages should emit red action bar errors, even if a locked page stores a scroll");
         });
     }
 
